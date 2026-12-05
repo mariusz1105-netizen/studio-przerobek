@@ -2,8 +2,8 @@
 <html lang="pl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Studio Przeróbek — Telefon & Laptop</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Przeróbek — Laptop &amp; Telefon</title>
   <style>
     :root {
       --bg: #0f131a;
@@ -16,74 +16,101 @@
       --border: #2b3548;
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
       margin: 0;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
+      min-height: 100vh;
     }
 
     header {
-      padding: 12px 16px;
-      background: var(--panel);
-      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
     }
 
     header h1 {
       margin: 0;
-      font-size: 16px;
+      font-size: 1.05rem;
       font-weight: 700;
     }
 
     .header-actions {
       display: flex;
       gap: 8px;
-      flex-wrap: wrap;
     }
 
-    button, .btn {
-      background: var(--panel-2);
+    button, input[type="text"], input[type="password"], input[type="color"], select {
+      font: inherit;
       color: var(--text);
+      background: var(--panel-2);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      border-radius: 8px;
+      padding: 8px 12px;
     }
 
-    button:hover, .btn:hover { border-color: var(--accent); }
-    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-    button.success { background: var(--accent-2); border-color: var(--accent-2); color: #07130b; }
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    button:hover {
+      background: #283347;
+    }
+
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    button.primary:hover {
+      background: #2563eb;
+    }
+
+    button.save {
+      background: var(--accent-2);
+      border-color: var(--accent-2);
+      color: #08130c;
+    }
+
+    button.save:hover {
+      background: #16a34a;
+      color: #fff;
+    }
+
+    button.active-tab {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
 
     .app {
       display: grid;
       grid-template-columns: 1fr 340px;
       gap: 14px;
       padding: 14px;
-      flex: 1;
-      max-width: 1400px;
-      width: 100%;
+      max-width: 1440px;
       margin: 0 auto;
     }
 
     @media (max-width: 900px) {
       .app {
         grid-template-columns: 1fr;
-        padding: 10px;
-        gap: 10px;
       }
     }
 
@@ -96,109 +123,160 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-height: 360px;
+      min-height: 420px;
       position: relative;
     }
 
     canvas {
       max-width: 100%;
-      max-height: 72dvh;
+      width: 100%;
+      height: auto;
+      max-height: 75vh;
       border-radius: 10px;
-      background: repeating-conic-gradient(#242c3d 0% 25%, #19202c 0% 50%) 50% / 20px 20px;
+      background: #10151f;
       touch-action: none;
+      cursor: grab;
+    }
+
+    canvas:active {
+      cursor: grabbing;
+    }
+
+    .hint {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
     }
 
     .controls {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 12px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       gap: 14px;
-      max-height: 82dvh;
+      max-height: 84vh;
       overflow-y: auto;
     }
 
     .section {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
-    .section:last-child { border-bottom: none; padding-bottom: 0; }
 
-    .section h2 {
-      margin: 0 0 8px;
-      font-size: 13px;
-      text-transform: uppercase;
+    .section:first-child {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .section-title {
+      font-size: 0.8rem;
       letter-spacing: 0.04em;
+      text-transform: uppercase;
       color: var(--muted);
+      font-weight: 700;
     }
 
     .row {
       display: flex;
       gap: 8px;
+      align-items: center;
       flex-wrap: wrap;
-      margin-bottom: 8px;
     }
 
-    .slider-group {
-      margin-bottom: 8px;
+    .row > * {
+      flex: 1 1 auto;
     }
 
-    .slider-group label {
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .folder-items {
       display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    input[type="range"] { width: 100%; }
-
-    input[type="text"], input[type="password"], textarea, select {
-      width: 100%;
+      flex-direction: column;
+      gap: 6px;
       background: var(--panel-2);
-      color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 13px;
-      margin-bottom: 8px;
+      border-radius: 10px;
+      padding: 8px;
     }
 
-    textarea { min-height: 68px; resize: vertical; }
+    .folder-item-btn {
+      width: 100%;
+      text-align: left;
+      font-size: 0.88rem;
+      padding: 7px 10px;
+      background: var(--panel);
+    }
 
     .layer-list {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      margin-top: 6px;
     }
 
-    .layer-item {
+    .layer-btn {
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      font-size: 0.9rem;
+      background: var(--panel-2);
+    }
+
+    .layer-btn.selected {
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
+      background: #23314a;
+    }
+
+    .slider-block {
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .slider-head {
+      display: flex;
       justify-content: space-between;
+      font-size: 0.88rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      cursor: pointer;
+      accent-color: var(--accent);
+    }
+
+    details {
       background: var(--panel-2);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 8px;
-      font-size: 12px;
-      cursor: pointer;
+      border-radius: 10px;
+      padding: 8px 10px;
     }
 
-    .layer-item.active { border-color: var(--accent); background: #1d2c46; }
+    summary {
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
 
-    .hint {
-      font-size: 11px;
+    .small {
+      font-size: 0.8rem;
       color: var(--muted);
       line-height: 1.4;
     }
 
-    .status {
-      font-size: 12px;
-      color: #93c5fd;
-      min-height: 16px;
+    .hidden-input {
+      display: none;
     }
   </style>
 </head>
@@ -206,531 +284,648 @@
   <header>
     <h1>Studio Przeróbek</h1>
     <div class="header-actions">
-      <button id="btnCompare" title="Przytrzymaj lub kliknij, aby zobaczyć oryginał">Przed / Po</button>
-      <button id="btnExport" class="success">Zapisz PNG</button>
+      <button id="btnCompare" type="button">Przed / Po</button>
+      <button id="btnSavePng" class="save" type="button">Zapisz PNG</button>
     </div>
   </header>
 
   <main class="app">
     <div class="stage-box">
       <canvas id="canvas" width="900" height="900"></canvas>
-      <div class="hint" style="margin-top:8px;">
-        Przeciągnij aktywną warstwę palcem lub myszką. Użyj suwaków do skali i obrotu.
+      <div class="hint">
+        Przeciągnij aktywną warstwę myszką lub palcem. Kręć kółkiem na suwakach albo nad podglądem, aby przybliżać/oddalać.
       </div>
     </div>
 
     <aside class="controls">
       <div class="section">
-        <h2>1. Zdjęcie źródłowe</h2>
+        <div class="section-title">1. Zdjęcie źródłowe</div>
         <div class="row">
-          <label class="btn primary">
-            Galeria / Plik
-            <input id="photoInput" type="file" accept="image/*" hidden />
-          </label>
-          <label class="btn">
-            Aparat
-            <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden />
-          </label>
+          <button id="btnPickFile" class="primary" type="button">Galeria / Plik</button>
+          <button id="btnPickCamera" type="button">Aparat</button>
+        </div>
+        <input id="fileInput" class="hidden-input" type="file" accept="image/*" />
+        <input id="cameraInput" class="hidden-input" type="file" accept="image/*" capture="environment" />
+      </div>
+
+      <div class="section">
+        <div class="section-title">2. Tło i dodatki</div>
+        <div class="row">
+          <button id="btnBgSea" type="button">Tło: Morze</button>
+          <button id="btnBgEiffel" type="button">Tło: Wieża Eiffla</button>
+        </div>
+        <div class="row">
+          <button id="btnBgHoliday" class="primary" type="button">Tło: Święta</button>
+        </div>
+        <div class="row">
+          <button id="btnCustomBg" type="button">Własne tło</button>
+          <button id="btnAddPng" type="button">Dodaj warstwę PNG</button>
+        </div>
+        <input id="customBgInput" class="hidden-input" type="file" accept="image/*" />
+        <input id="pngLayerInput" class="hidden-input" type="file" accept="image/png,image/*" />
+
+        <div class="section-title" style="margin-top: 4px;">Podfoldery (repozytorium)</div>
+        <div class="tabs">
+          <button class="folder-tab active-tab" data-folder="tla/swieta" type="button">tla/swieta</button>
+          <button class="folder-tab" data-folder="tla/podroze" type="button">tla/podroze</button>
+          <button class="folder-tab" data-folder="dodatki/ubrania" type="button">dodatki/ubrania</button>
+          <button class="folder-tab" data-folder="dodatki/napisy" type="button">dodatki/napisy</button>
+        </div>
+        <div id="folderItems" class="folder-items"></div>
+        <div class="small">
+          Ścieżki podfolderów w repozytorium: <code>tla/swieta/</code>, <code>tla/podroze/</code>, <code>dodatki/ubrania/</code>, <code>dodatki/napisy/</code>.
+        </div>
+
+        <div class="row" style="margin-top: 4px;">
+          <input id="textInput" type="text" placeholder="Wpisz napis (np. Wesołych Świąt)" />
+          <button id="btnAddText" type="button">Dodaj tekst</button>
+        </div>
+        <div class="row">
+          <label class="small" for="textColor">Kolor tekstu:</label>
+          <input id="textColor" type="color" value="#ffffff" />
         </div>
       </div>
 
       <div class="section">
-        <h2>2. Tło i dodatki</h2>
-        <div class="row">
-          <button id="presetSea">Tło: Morze</button>
-          <button id="presetParis">Tło: Wieża Eiffla</button>
-          <button id="presetXmas">Tło: Święta</button>
-        </div>
-        <div class="row">
-          <label class="btn">
-            Własne tło
-            <input id="bgInput" type="file" accept="image/*" hidden />
-          </label>
-          <label class="btn">
-            Dodaj warstwę PNG
-            <input id="overlayInput" type="file" accept="image/*" hidden />
-          </label>
-        </div>
-        <div class="row">
-          <input id="textInput" type="text" placeholder="Wpisz napis (np. Wesołych Świąt!)" style="margin-bottom:0; flex:1;" />
-          <button id="addTextBtn">Dodaj tekst</button>
-        </div>
-      </div>
-
-      <div class="section">
-        <h2>3. Aktywna warstwa</h2>
+        <div class="section-title">3. Aktywna warstwa</div>
         <div id="layerList" class="layer-list"></div>
-        <div class="slider-group" style="margin-top:10px;">
-          <label><span>Skala</span><span id="scaleVal">100%</span></label>
-          <input id="scaleRange" type="range" min="10" max="250" value="100" />
+
+        <div class="slider-block">
+          <div class="slider-head">
+            <span>Skala</span>
+            <span id="scaleVal">100%</span>
+          </div>
+          <input id="scaleSlider" type="range" min="10" max="250" value="100" />
         </div>
-        <div class="slider-group">
-          <label><span>Obrót</span><span id="rotVal">0°</span></label>
-          <input id="rotRange" type="range" min="-180" max="180" value="0" />
+
+        <div class="slider-block">
+          <div class="slider-head">
+            <span>Obrót</span>
+            <span id="rotateVal">0°</span>
+          </div>
+          <input id="rotateSlider" type="range" min="-180" max="180" value="0" />
         </div>
+
         <div class="row">
-          <button id="moveUpBtn">Wyżej</button>
-          <button id="moveDownBtn">Niżej</button>
-          <button id="delLayerBtn">Usuń</button>
+          <button id="btnUp" type="button">Wyżej</button>
+          <button id="btnDown" type="button">Niżej</button>
+          <button id="btnDelete" type="button">Usuń</button>
         </div>
       </div>
 
       <div class="section">
-        <h2>4. Korekty sceny</h2>
-        <div class="slider-group">
-          <label><span>Jasność</span><span id="brightVal">100%</span></label>
-          <input id="brightRange" type="range" min="40" max="160" value="100" />
-        </div>
-        <div class="slider-group">
-          <label><span>Kontrast</span><span id="contrastVal">100%</span></label>
-          <input id="contrastRange" type="range" min="40" max="160" value="100" />
-        </div>
-        <div class="slider-group">
-          <label><span>Rozmycie tła</span><span id="blurVal">0px</span></label>
-          <input id="blurRange" type="range" min="0" max="12" value="0" />
-        </div>
-      </div>
-
-      <div class="section">
-        <h2>5. Edycja AI (Gemini API)</h2>
-        <input id="apiKeyInput" type="password" placeholder="Twój klucz API Gemini (zapisze się lokalnie)" />
-        <div class="row">
-          <button id="promptSea">Morze za osobą</button>
-          <button id="promptEiffel">Wieża Eiffla</button>
-          <button id="promptSanta">Strój Mikołaja</button>
-        </div>
-        <textarea id="aiPrompt" placeholder="Opisz przeróbkę, np. Wstaw za osobą wieżę Eiffla i dopasuj oświetlenie..."></textarea>
-        <button id="runAiBtn" class="primary" style="width:100%;">Przerób przez AI</button>
-        <div id="statusText" class="status" style="margin-top:6px;"></div>
+        <details>
+          <summary>Opcjonalnie: Klucz API Gemini (na później)</summary>
+          <div style="margin-top: 8px; display: flex; flex-direction: column; gap: 6px;">
+            <input id="geminiKeyInput" type="password" placeholder="Twój klucz API Gemini (zapisze się lokalnie)" />
+            <div class="small">
+              Zapisuje się wyłącznie w przeglądarce na tym urządzeniu. Na razie możesz w pełni pracować bez AI.
+            </div>
+          </div>
+        </details>
       </div>
     </aside>
   </main>
 
   <script>
-    const canvas = document.getElementById('canvas');
-    const ctx = canvas.getContext('2d');
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
 
     const state = {
+      bgType: "none", // "none" | "sea" | "eiffel" | "holiday" | "image"
       bgImage: null,
-      bgBlur: 0,
-      brightness: 100,
-      contrast: 100,
       layers: [],
       selectedId: null,
       showOriginal: false,
+      currentFolder: "tla/swieta",
       dragging: false,
-      dragOffset: { x: 0, y: 0 }
+      dragOffsetX: 0,
+      dragOffsetY: 0
     };
 
-    const statusEl = document.getElementById('statusText');
-    const setStatus = (msg) => { statusEl.textContent = msg; };
+    const folderCatalog = {
+      "tla/swieta": [
+        { label: "Święta — choinka i światła", file: "tla/swieta/choinka.jpg", mode: "bg" },
+        { label: "Święta — zimowy wieczór", file: "tla/swieta/zima.jpg", mode: "bg" }
+      ],
+      "tla/podroze": [
+        { label: "Podróże — morze", file: "tla/podroze/morze.jpg", mode: "bg" },
+        { label: "Podróże — miasto", file: "tla/podroze/miasto.jpg", mode: "bg" }
+      ],
+      "dodatki/ubrania": [
+        { label: "Ubrania — czapka PNG", file: "dodatki/ubrania/czapka.png", mode: "layer" },
+        { label: "Ubrania — strój PNG", file: "dodatki/ubrania/stroj.png", mode: "layer" }
+      ],
+      "dodatki/napisy": [
+        { label: "Napisy — Wesołych Świąt PNG", file: "dodatki/napisy/wesolych-swiat.png", mode: "layer" },
+        { label: "Napisy — Pozdrawiamy PNG", file: "dodatki/napisy/pozdrawiamy.png", mode: "layer" }
+      ]
+    };
 
-    function uid() {
-      return Math.random().toString(36).slice(2, 9);
+    const folderItemsEl = document.getElementById("folderItems");
+    const layerListEl = document.getElementById("layerList");
+    const scaleSlider = document.getElementById("scaleSlider");
+    const rotateSlider = document.getElementById("rotateSlider");
+    const scaleVal = document.getElementById("scaleVal");
+    const rotateVal = document.getElementById("rotateVal");
+    const textInput = document.getElementById("textInput");
+    const textColor = document.getElementById("textColor");
+    const geminiKeyInput = document.getElementById("geminiKeyInput");
+
+    const savedKey = localStorage.getItem("studio_przerobek_gemini_key");
+    if (savedKey) geminiKeyInput.value = savedKey;
+    geminiKeyInput.addEventListener("input", () => {
+      localStorage.setItem("studio_przerobek_gemini_key", geminiKeyInput.value.trim());
+    });
+
+    function getSelectedLayer() {
+      return state.layers.find((l) => l.id === state.selectedId) || null;
     }
 
-    function getSelected() {
-      return state.layers.find(l => l.id === state.selectedId) || null;
-    }
-
-    function selectLayer(id) {
-      state.selectedId = id;
-      const layer = getSelected();
-      if (layer) {
-        document.getElementById('scaleRange').value = Math.round(layer.scale * 100);
-        document.getElementById('scaleVal').textContent = `${Math.round(layer.scale * 100)}%`;
-        document.getElementById('rotRange').value = layer.rotation;
-        document.getElementById('rotVal').textContent = `${layer.rotation}°`;
+    function syncControlsToSelected() {
+      const layer = getSelectedLayer();
+      if (!layer) {
+        scaleSlider.value = 100;
+        rotateSlider.value = 0;
+        scaleVal.textContent = "100%";
+        rotateVal.textContent = "0°";
+      } else {
+        scaleSlider.value = layer.scale;
+        rotateSlider.value = layer.angle;
+        scaleVal.textContent = `${layer.scale}%`;
+        rotateVal.textContent = `${layer.angle}°`;
       }
       renderLayerList();
-      render();
     }
 
     function renderLayerList() {
-      const list = document.getElementById('layerList');
-      list.innerHTML = '';
-      [...state.layers].reverse().forEach(layer => {
-        const div = document.createElement('div');
-        div.className = 'layer-item' + (layer.id === state.selectedId ? ' active' : '');
-        div.textContent = layer.name;
-        div.onclick = () => selectLayer(layer.id);
-        list.appendChild(div);
+      layerListEl.innerHTML = "";
+      if (state.layers.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "small";
+        empty.textContent = "Brak warstw. Dodaj zdjęcie, napis lub warstwę PNG.";
+        layerListEl.appendChild(empty);
+        return;
+      }
+
+      [...state.layers].reverse().forEach((layer) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "layer-btn" + (layer.id === state.selectedId ? " selected" : "");
+        btn.textContent = layer.name;
+        btn.addEventListener("click", () => {
+          state.selectedId = layer.id;
+          syncControlsToSelected();
+          draw();
+        });
+        layerListEl.appendChild(btn);
       });
     }
 
-    function createScenePreset(type) {
-      const c = document.createElement('canvas');
-      c.width = canvas.width;
-      c.height = canvas.height;
-      const g = c.getContext('2d');
-
-      if (type === 'sea') {
-        const sky = g.createLinearGradient(0, 0, 0, c.height * 0.6);
-        sky.addColorStop(0, '#1d4ed8');
-        sky.addColorStop(1, '#7dd3fc');
-        g.fillStyle = sky;
-        g.fillRect(0, 0, c.width, c.height * 0.6);
-
-        g.fillStyle = '#0284c7';
-        g.fillRect(0, c.height * 0.58, c.width, c.height * 0.18);
-
-        g.fillStyle = '#fde68a';
-        g.fillRect(0, c.height * 0.74, c.width, c.height * 0.26);
-      } else if (type === 'paris') {
-        const sky = g.createLinearGradient(0, 0, 0, c.height);
-        sky.addColorStop(0, '#0f172a');
-        sky.addColorStop(0.6, '#334155');
-        sky.addColorStop(1, '#1e293b');
-        g.fillStyle = sky;
-        g.fillRect(0, 0, c.width, c.height);
-
-        // Prosty sylwetkowy szkic wieży jako podgląd sceny
-        g.strokeStyle = '#fbbf24';
-        g.lineWidth = 6;
-        g.beginPath();
-        g.moveTo(c.width * 0.5, c.height * 0.12);
-        g.lineTo(c.width * 0.36, c.height * 0.85);
-        g.moveTo(c.width * 0.5, c.height * 0.12);
-        g.lineTo(c.width * 0.64, c.height * 0.85);
-        g.stroke();
-      } else {
-        const bg = g.createLinearGradient(0, 0, 0, c.height);
-        bg.addColorStop(0, '#7f1d1d');
-        bg.addColorStop(1, '#14532d');
-        g.fillStyle = bg;
-        g.fillRect(0, 0, c.width, c.height);
-      }
-
-      const img = new Image();
-      img.src = c.toDataURL();
-      img.onload = () => {
-        state.bgImage = img;
-        render();
-      };
+    function renderFolderItems() {
+      folderItemsEl.innerHTML = "";
+      const items = folderCatalog[state.currentFolder] || [];
+      items.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "folder-item-btn";
+        btn.textContent = `${item.label} (${item.file})`;
+        btn.addEventListener("click", () => {
+          const img = new Image();
+          img.crossOrigin = "anonymous";
+          img.onload = () => {
+            if (item.mode === "bg") {
+              state.bgType = "image";
+              state.bgImage = img;
+              draw();
+            } else {
+              addImageLayer(img, item.label);
+            }
+          };
+          img.onerror = () => {
+            alert(`Nie znaleziono pliku "${item.file}" w repozytorium. Wrzuć ten plik do folderu albo użyj "Własne tło" / "Dodaj warstwę PNG".`);
+          };
+          img.src = item.file;
+        });
+        folderItemsEl.appendChild(btn);
+      });
     }
 
-    function addImageLayer(src, name, fitMain = false) {
-      const img = new Image();
-      img.onload = () => {
-        const baseScale = fitMain
-          ? Math.min(canvas.width / img.width, canvas.height / img.height) * 0.85
-          : Math.min(300 / img.width, 300 / img.height);
-        const layer = {
-          id: uid(),
-          type: 'image',
-          name,
-          img,
-          x: canvas.width / 2,
-          y: canvas.height / 2,
-          scale: baseScale,
-          rotation: 0
-        };
-        state.layers.push(layer);
-        selectLayer(layer.id);
-      };
-      img.src = src;
-    }
+    document.querySelectorAll(".folder-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".folder-tab").forEach((t) => t.classList.remove("active-tab"));
+        tab.classList.add("active-tab");
+        state.currentFolder = tab.dataset.folder;
+        renderFolderItems();
+      });
+    });
 
-    function addTextLayer(text) {
+    function addImageLayer(img, label) {
+      const maxDim = Math.max(img.width, img.height) || 1;
+      const fitScale = Math.min(1, 700 / maxDim);
       const layer = {
-        id: uid(),
-        type: 'text',
-        name: `Tekst: ${text}`,
-        text,
+        id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
+        type: "image",
+        name: `Zdjęcie: ${label}`,
+        img,
+        w: img.width * fitScale,
+        h: img.height * fitScale,
         x: canvas.width / 2,
-        y: canvas.height * 0.85,
-        scale: 1,
-        rotation: 0
+        y: canvas.height / 2,
+        scale: 100,
+        angle: 0
       };
       state.layers.push(layer);
-      selectLayer(layer.id);
+      state.selectedId = layer.id;
+      syncControlsToSelected();
+      draw();
     }
 
-    function drawLayer(targetCtx, layer) {
-      targetCtx.save();
-      targetCtx.translate(layer.x, layer.y);
-      targetCtx.rotate((layer.rotation * Math.PI) / 180);
-      targetCtx.scale(layer.scale, layer.scale);
+    function addTextLayer(text, color) {
+      const cleanText = text.trim() || "Wesołych Świąt";
+      const layer = {
+        id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
+        type: "text",
+        name: `Tekst: ${cleanText}`,
+        text: cleanText,
+        color: color || "#ffffff",
+        fontSize: 54,
+        x: canvas.width / 2,
+        y: canvas.height * 0.82,
+        scale: 100,
+        angle: 0
+      };
+      state.layers.push(layer);
+      state.selectedId = layer.id;
+      syncControlsToSelected();
+      draw();
+    }
 
-      if (layer.type === 'image') {
-        targetCtx.drawImage(layer.img, -layer.img.width / 2, -layer.img.height / 2);
-      } else if (layer.type === 'text') {
-        targetCtx.font = 'bold 44px system-ui, sans-serif';
-        targetCtx.textAlign = 'center';
-        targetCtx.textBaseline = 'middle';
-        targetCtx.lineWidth = 8;
-        targetCtx.strokeStyle = 'rgba(0,0,0,0.75)';
-        targetCtx.strokeText(layer.text, 0, 0);
-        targetCtx.fillStyle = '#ffffff';
-        targetCtx.fillText(layer.text, 0, 0);
+    function drawBackground() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      if (state.bgType === "none") {
+        ctx.fillStyle = "#121824";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        return;
       }
-      targetCtx.restore();
-    }
 
-    function render(targetCtx = ctx) {
-      targetCtx.clearRect(0, 0, canvas.width, canvas.height);
+      if (state.bgType === "sea") {
+        const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+        grad.addColorStop(0, "#0ea5e9");
+        grad.addColorStop(0.55, "#38bdf8");
+        grad.addColorStop(0.56, "#f5deb3");
+        grad.addColorStop(1, "#e6c280");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        return;
+      }
 
-      if (state.showOriginal) {
-        const main = state.layers.find(l => l.type === 'image');
-        if (main) {
-          targetCtx.drawImage(main.img, 0, 0, canvas.width, canvas.height);
+      if (state.bgType === "eiffel") {
+        const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+        grad.addColorStop(0, "#1e3a8a");
+        grad.addColorStop(0.65, "#f97316");
+        grad.addColorStop(1, "#fbbf24");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        return;
+      }
+
+      if (state.bgType === "holiday") {
+        const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+        grad.addColorStop(0, "#7f1d1d");
+        grad.addColorStop(0.5, "#14532d");
+        grad.addColorStop(1, "#1e293b");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = "rgba(255, 255, 255, 0.7)";
+        for (let i = 0; i < 45; i++) {
+          const sx = ((i * 173) % (canvas.width - 40)) + 20;
+          const sy = ((i * 239) % (canvas.height - 40)) + 20;
+          const sr = (i % 3) + 2;
+          ctx.beginPath();
+          ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+          ctx.fill();
         }
         return;
       }
 
-      targetCtx.save();
-      targetCtx.filter = `brightness(${state.brightness}%) contrast(${state.contrast}%)`;
-
-      if (state.bgImage) {
-        targetCtx.save();
-        targetCtx.filter = `brightness(${state.brightness}%) contrast(${state.contrast}%) blur(${state.bgBlur}px)`;
-        targetCtx.drawImage(state.bgImage, 0, 0, canvas.width, canvas.height);
-        targetCtx.restore();
+      if (state.bgType === "image" && state.bgImage) {
+        const img = state.bgImage;
+        const scale = Math.max(canvas.width / img.width, canvas.height / img.height);
+        const w = img.width * scale;
+        const h = img.height * scale;
+        const x = (canvas.width - w) / 2;
+        const y = (canvas.height - h) / 2;
+        ctx.drawImage(img, x, y, w, h);
       }
-
-      for (const layer of state.layers) {
-        drawLayer(targetCtx, layer);
-      }
-
-      targetCtx.restore();
     }
 
-    function getPointerPos(e) {
+    function draw() {
+      drawBackground();
+
+      const layersToDraw = state.showOriginal
+        ? state.layers.filter((l) => l.type === "image").slice(0, 1)
+        : state.layers;
+
+      for (const layer of layersToDraw) {
+        ctx.save();
+        ctx.translate(layer.x, layer.y);
+        ctx.rotate((layer.angle * Math.PI) / 180);
+        const s = layer.scale / 100;
+        ctx.scale(s, s);
+
+        if (layer.type === "image") {
+          ctx.drawImage(layer.img, -layer.w / 2, -layer.h / 2, layer.w, layer.h);
+        } else if (layer.type === "text") {
+          ctx.font = `bold ${layer.fontSize}px system-ui, sans-serif`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.lineWidth = 8;
+          ctx.strokeStyle = "rgba(0, 0, 0, 0.75)";
+          ctx.strokeText(layer.text, 0, 0);
+          ctx.fillStyle = layer.color;
+          ctx.fillText(layer.text, 0, 0);
+        }
+
+        if (!state.showOriginal && layer.id === state.selectedId) {
+          ctx.strokeStyle = "#60a5fa";
+          ctx.lineWidth = 3 / s;
+          if (layer.type === "image") {
+            ctx.strokeRect(-layer.w / 2, -layer.h / 2, layer.w, layer.h);
+          } else {
+            ctx.font = `bold ${layer.fontSize}px system-ui, sans-serif`;
+            const metrics = ctx.measureText(layer.text);
+            const boxW = metrics.width + 24;
+            const boxH = layer.fontSize + 18;
+            ctx.strokeRect(-boxW / 2, -boxH / 2, boxW, boxH);
+          }
+        }
+
+        ctx.restore();
+      }
+    }
+
+    function getCanvasCoords(clientX, clientY) {
       const rect = canvas.getBoundingClientRect();
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      const scaleX = canvas.width / (rect.width || 1);
+      const scaleY = canvas.height / (rect.height || 1);
       return {
-        x: ((clientX - rect.left) / rect.width) * canvas.width,
-        y: ((clientY - rect.top) / rect.height) * canvas.height
+        x: (clientX - rect.left) * scaleX,
+        y: (clientY - rect.top) * scaleY
       };
     }
 
-    function onPointerDown(e) {
-      const layer = getSelected();
-      if (!layer) return;
-      const pos = getPointerPos(e);
-      state.dragging = true;
-      state.dragOffset = { x: pos.x - layer.x, y: pos.y - layer.y };
+    function hitTestLayer(layer, px, py) {
+      const dx = px - layer.x;
+      const dy = py - layer.y;
+      const rad = (-layer.angle * Math.PI) / 180;
+      const cos = Math.cos(rad);
+      const sin = Math.sin(rad);
+      const s = layer.scale / 100 || 1;
+      const localX = (dx * cos - dy * sin) / s;
+      const localY = (dx * sin + dy * cos) / s;
+
+      if (layer.type === "image") {
+        return (
+          Math.abs(localX) <= layer.w / 2 &&
+          Math.abs(localY) <= layer.h / 2
+        );
+      }
+
+      ctx.save();
+      ctx.font = `bold ${layer.fontSize}px system-ui, sans-serif`;
+      const boxW = Math.max(80, ctx.measureText(layer.text).width + 24);
+      const boxH = layer.fontSize + 20;
+      ctx.restore();
+      return Math.abs(localX) <= boxW / 2 && Math.abs(localY) <= boxH / 2;
     }
 
-    function onPointerMove(e) {
+    canvas.addEventListener("pointerdown", (e) => {
+      if (state.showOriginal) return;
+      const pt = getCanvasCoords(e.clientX, e.clientY);
+
+      const selected = getSelectedLayer();
+      if (selected && hitTestLayer(selected, pt.x, pt.y)) {
+        state.dragging = true;
+        state.dragOffsetX = pt.x - selected.x;
+        state.dragOffsetY = pt.y - selected.y;
+        canvas.setPointerCapture(e.pointerId);
+        draw();
+        return;
+      }
+
+      for (let i = state.layers.length - 1; i >= 0; i--) {
+        const layer = state.layers[i];
+        if (hitTestLayer(layer, pt.x, pt.y)) {
+          state.selectedId = layer.id;
+          state.dragging = true;
+          state.dragOffsetX = pt.x - layer.x;
+          state.dragOffsetY = pt.y - layer.y;
+          canvas.setPointerCapture(e.pointerId);
+          syncControlsToSelected();
+          draw();
+          return;
+        }
+      }
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
       if (!state.dragging) return;
-      const layer = getSelected();
+      const layer = getSelectedLayer();
+      if (!layer) return;
+      const pt = getCanvasCoords(e.clientX, e.clientY);
+      layer.x = pt.x - state.dragOffsetX;
+      layer.y = pt.y - state.dragOffsetY;
+      draw();
+    });
+
+    canvas.addEventListener("pointerup", (e) => {
+      state.dragging = false;
+      if (canvas.hasPointerCapture(e.pointerId)) {
+        canvas.releasePointerCapture(e.pointerId);
+      }
+    });
+
+    // Kółko myszy nad obszarem roboczym (strzałką): przybliżanie i oddalanie aktywnej warstwy
+    canvas.addEventListener("wheel", (e) => {
+      const layer = getSelectedLayer();
       if (!layer) return;
       e.preventDefault();
-      const pos = getPointerPos(e);
-      layer.x = pos.x - state.dragOffset.x;
-      layer.y = pos.y - state.dragOffset.y;
-      render();
-    }
+      const step = e.deltaY < 0 ? 6 : -6;
+      const nextScale = Math.min(250, Math.max(10, layer.scale + step));
+      layer.scale = nextScale;
+      syncControlsToSelected();
+      draw();
+    }, { passive: false });
 
-    function onPointerUp() {
-      state.dragging = false;
-    }
+    // Kółko myszy bezpośrednio nad suwakami: płynna zmiana wartości bez przewijania strony
+    scaleSlider.addEventListener("wheel", (e) => {
+      const layer = getSelectedLayer();
+      if (!layer) return;
+      e.preventDefault();
+      const step = e.deltaY < 0 ? 4 : -4;
+      layer.scale = Math.min(250, Math.max(10, layer.scale + step));
+      syncControlsToSelected();
+      draw();
+    }, { passive: false });
 
-    canvas.addEventListener('mousedown', onPointerDown);
-    window.addEventListener('mousemove', onPointerMove);
-    window.addEventListener('mouseup', onPointerUp);
+    rotateSlider.addEventListener("wheel", (e) => {
+      const layer = getSelectedLayer();
+      if (!layer) return;
+      e.preventDefault();
+      const step = e.deltaY < 0 ? 3 : -3;
+      let nextAngle = layer.angle + step;
+      if (nextAngle > 180) nextAngle = 180;
+      if (nextAngle < -180) nextAngle = -180;
+      layer.angle = nextAngle;
+      syncControlsToSelected();
+      draw();
+    }, { passive: false });
 
-    canvas.addEventListener('touchstart', onPointerDown, { passive: false });
-    window.addEventListener('touchmove', onPointerMove, { passive: false });
-    window.addEventListener('touchend', onPointerUp);
-
-    document.getElementById('photoInput').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => addImageLayer(reader.result, `Zdjęcie: ${file.name}`, true);
-      reader.readAsDataURL(file);
+    scaleSlider.addEventListener("input", () => {
+      const layer = getSelectedLayer();
+      if (!layer) return;
+      layer.scale = Number(scaleSlider.value);
+      scaleVal.textContent = `${layer.scale}%`;
+      draw();
     });
 
-    document.getElementById('cameraInput').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => addImageLayer(reader.result, 'Aparat', true);
-      reader.readAsDataURL(file);
+    rotateSlider.addEventListener("input", () => {
+      const layer = getSelectedLayer();
+      if (!layer) return;
+      layer.angle = Number(rotateSlider.value);
+      rotateVal.textContent = `${layer.angle}°`;
+      draw();
     });
 
-    document.getElementById('bgInput').addEventListener('change', (e) => {
-      const file = e.target.files[0];
+    document.getElementById("btnUp").addEventListener("click", () => {
+      const idx = state.layers.findIndex((l) => l.id === state.selectedId);
+      if (idx >= 0 && idx < state.layers.length - 1) {
+        const [item] = state.layers.splice(idx, 1);
+        state.layers.splice(idx + 1, 0, item);
+        renderLayerList();
+        draw();
+      }
+    });
+
+    document.getElementById("btnDown").addEventListener("click", () => {
+      const idx = state.layers.findIndex((l) => l.id === state.selectedId);
+      if (idx > 0) {
+        const [item] = state.layers.splice(idx, 1);
+        state.layers.splice(idx - 1, 0, item);
+        renderLayerList();
+        draw();
+      }
+    });
+
+    document.getElementById("btnDelete").addEventListener("click", () => {
+      if (!state.selectedId) return;
+      state.layers = state.layers.filter((l) => l.id !== state.selectedId);
+      state.selectedId = state.layers.length ? state.layers[state.layers.length - 1].id : null;
+      syncControlsToSelected();
+      draw();
+    });
+
+    document.getElementById("btnBgSea").addEventListener("click", () => {
+      state.bgType = "sea";
+      state.bgImage = null;
+      draw();
+    });
+
+    document.getElementById("btnBgEiffel").addEventListener("click", () => {
+      state.bgType = "eiffel";
+      state.bgImage = null;
+      draw();
+    });
+
+    document.getElementById("btnBgHoliday").addEventListener("click", () => {
+      state.bgType = "holiday";
+      state.bgImage = null;
+      draw();
+    });
+
+    const fileInput = document.getElementById("fileInput");
+    const cameraInput = document.getElementById("cameraInput");
+    const customBgInput = document.getElementById("customBgInput");
+    const pngLayerInput = document.getElementById("pngLayerInput");
+
+    document.getElementById("btnPickFile").addEventListener("click", () => fileInput.click());
+    document.getElementById("btnPickCamera").addEventListener("click", () => cameraInput.click());
+    document.getElementById("btnCustomBg").addEventListener("click", () => customBgInput.click());
+    document.getElementById("btnAddPng").addEventListener("click", () => pngLayerInput.click());
+
+    function handleImageFile(file, onLoaded) {
       if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
         const img = new Image();
-        img.onload = () => { state.bgImage = img; render(); };
+        img.onload = () => onLoaded(img, file.name);
         img.src = reader.result;
       };
       reader.readAsDataURL(file);
+    }
+
+    fileInput.addEventListener("change", (e) => {
+      handleImageFile(e.target.files[0], (img, name) => addImageLayer(img, name));
+      fileInput.value = "";
     });
 
-    document.getElementById('overlayInput').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => addImageLayer(reader.result, `Warstwa: ${file.name}`, false);
-      reader.readAsDataURL(file);
+    cameraInput.addEventListener("change", (e) => {
+      handleImageFile(e.target.files[0], (img, name) => addImageLayer(img, name));
+      cameraInput.value = "";
     });
 
-    document.getElementById('addTextBtn').addEventListener('click', () => {
-      const val = document.getElementById('textInput').value.trim();
-      if (!val) return;
-      addTextLayer(val);
-      document.getElementById('textInput').value = '';
+    customBgInput.addEventListener("change", (e) => {
+      handleImageFile(e.target.files[0], (img) => {
+        state.bgType = "image";
+        state.bgImage = img;
+        draw();
+      });
+      customBgInput.value = "";
     });
 
-    document.getElementById('presetSea').onclick = () => createScenePreset('sea');
-    document.getElementById('presetParis').onclick = () => createScenePreset('paris');
-    document.getElementById('presetXmas').onclick = () => createScenePreset('xmas');
-
-    document.getElementById('scaleRange').addEventListener('input', (e) => {
-      const layer = getSelected();
-      if (!layer) return;
-      layer.scale = Number(e.target.value) / 100;
-      document.getElementById('scaleVal').textContent = `${e.target.value}%`;
-      render();
+    pngLayerInput.addEventListener("change", (e) => {
+      handleImageFile(e.target.files[0], (img, name) => addImageLayer(img, name));
+      pngLayerInput.value = "";
     });
 
-    document.getElementById('rotRange').addEventListener('input', (e) => {
-      const layer = getSelected();
-      if (!layer) return;
-      layer.rotation = Number(e.target.value);
-      document.getElementById('rotVal').textContent = `${e.target.value}°`;
-      render();
+    document.getElementById("btnAddText").addEventListener("click", () => {
+      addTextLayer(textInput.value, textColor.value);
     });
 
-    document.getElementById('moveUpBtn').onclick = () => {
-      const idx = state.layers.findIndex(l => l.id === state.selectedId);
-      if (idx > -1 && idx < state.layers.length - 1) {
-        [state.layers[idx], state.layers[idx + 1]] = [state.layers[idx + 1], state.layers[idx]];
-        renderLayerList();
-        render();
+    textInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        addTextLayer(textInput.value, textColor.value);
       }
-    };
-
-    document.getElementById('moveDownBtn').onclick = () => {
-      const idx = state.layers.findIndex(l => l.id === state.selectedId);
-      if (idx > 0) {
-        [state.layers[idx], state.layers[idx - 1]] = [state.layers[idx - 1], state.layers[idx]];
-        renderLayerList();
-        render();
-      }
-    };
-
-    document.getElementById('delLayerBtn').onclick = () => {
-      const idx = state.layers.findIndex(l => l.id === state.selectedId);
-      if (idx > -1) {
-        state.layers.splice(idx, 1);
-        state.selectedId = state.layers[state.layers.length - 1]?.id || null;
-        renderLayerList();
-        render();
-      }
-    };
-
-    document.getElementById('brightRange').addEventListener('input', (e) => {
-      state.brightness = Number(e.target.value);
-      document.getElementById('brightVal').textContent = `${state.brightness}%`;
-      render();
     });
 
-    document.getElementById('contrastRange').addEventListener('input', (e) => {
-      state.contrast = Number(e.target.value);
-      document.getElementById('contrastVal').textContent = `${state.contrast}%`;
-      render();
-    });
-
-    document.getElementById('blurRange').addEventListener('input', (e) => {
-      state.bgBlur = Number(e.target.value);
-      document.getElementById('blurVal').textContent = `${state.bgBlur}px`;
-      render();
-    });
-
-    document.getElementById('btnCompare').onclick = () => {
+    document.getElementById("btnCompare").addEventListener("click", () => {
       state.showOriginal = !state.showOriginal;
-      render();
-    };
-
-    document.getElementById('btnExport').onclick = () => {
-      state.showOriginal = false;
-      render();
-      const link = document.createElement('a');
-      link.download = 'przerobka.png';
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-    };
-
-    // Klucz API zapisywany lokalnie w przeglądarce
-    const apiKeyInput = document.getElementById('apiKeyInput');
-    apiKeyInput.value = localStorage.getItem('gemini_img_key') || '';
-    apiKeyInput.addEventListener('change', () => {
-      localStorage.setItem('gemini_img_key', apiKeyInput.value.trim());
+      draw();
     });
 
-    document.getElementById('promptSea').onclick = () => {
-      document.getElementById('aiPrompt').value =
-        'Zmień tło za osobą na naturalny widok nad morzem i plażą, dopasuj światło i cienie na osobie.';
-    };
-    document.getElementById('promptEiffel').onclick = () => {
-      document.getElementById('aiPrompt').value =
-        'Wstaw realistyczną wieżę Eiffla w tle za osobą, zachowując rysy twarzy i naturalne oświetlenie.';
-    };
-    document.getElementById('promptSanta').onclick = () => {
-      document.getElementById('aiPrompt').value =
-        'Ubierz osobę ze zdjęcia w czerwony strój św. Mikołaja z białym futerkiem i czapką Mikołaja, zachowując twarz.';
-    };
+    document.getElementById("btnSavePng").addEventListener("click", () => {
+      const prevSelected = state.selectedId;
+      const prevOriginal = state.showOriginal;
+      state.selectedId = null;
+      state.showOriginal = false;
+      draw();
 
-    document.getElementById('runAiBtn').onclick = async () => {
-      const apiKey = apiKeyInput.value.trim();
-      const prompt = document.getElementById('aiPrompt').value.trim();
-      if (!apiKey) {
-        setStatus('Wpisz najpierw klucz API Gemini.');
-        return;
-      }
-      if (!prompt) {
-        setStatus('Wpisz opis przeróbki.');
-        return;
-      }
+      const link = document.createElement("a");
+      link.download = "studio-przerobek.png";
+      link.href = canvas.toDataURL("image/png");
+      link.click();
 
-      setStatus('Wysyłam obraz do AI...');
-      const base64Full = canvas.toDataURL('image/png');
-      const base64Data = base64Full.split(',')[1];
+      state.selectedId = prevSelected;
+      state.showOriginal = prevOriginal;
+      draw();
+    });
 
-      try {
-        const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key=${encodeURIComponent(apiKey)}`,
-          {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{
-                parts: [
-                  { text: prompt },
-                  { inlineData: { mimeType: 'image/png', data: base64Data } }
-                ]
-              }]
-            })
-          }
-        );
-
-        const data = await res.json();
-        if (!res.ok) {
-          throw new Error(data.error?.message || 'Błąd API');
-        }
-
-        const parts = data.candidates?.[0]?.content?.parts || [];
-        const imgPart = parts.find(p => p.inlineData?.data);
-        if (!imgPart) {
-          throw new Error('Model nie zwrócił obrazu.');
-        }
-
-        addImageLayer(`data:${imgPart.inlineData.mimeType || 'image/png'};base64,${imgPart.inlineData.data}`, 'Wynik AI', true);
-        setStatus('Gotowe — wynik AI dodany jako warstwa.');
-      } catch (err) {
-        setStatus(`Błąd: ${err.message}`);
-      }
-    };
-
-    render();
+    renderFolderItems();
+    renderLayerList();
+    draw();
   </script>
 </body>
 </html>
