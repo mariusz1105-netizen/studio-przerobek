@@ -294,7 +294,7 @@
     <div class="stage-box">
       <canvas id="canvas" width="900" height="900"></canvas>
       <div class="hint">
-        Przeciągnij warstwę na postać myszką lub palcem. Kręć kółkiem na suwakach albo nad podglądem, aby przybliżać/oddalać.
+        Przeciągnij warstwę myszką lub palcem. Kręć kółkiem na suwakach albo nad podglądem, aby przybliżać/oddalać.
       </div>
     </div>
 
@@ -310,39 +310,31 @@
       </div>
 
       <div class="section">
-        <div class="section-title">2. Stroje i dodatki na osoby</div>
+        <div class="section-title">2. Realne dodatki PNG i tła z dysku</div>
         <div class="grid-2">
-          <button data-motif="snowmanSuit" type="button">Strój bałwana</button>
-          <button data-motif="santaSuit" type="button">Strój Mikołaja</button>
-          <button data-motif="elfSuit" type="button">Strój elfa</button>
-          <button data-motif="santaHat" type="button">Czapka Mikołaja</button>
-          <button data-motif="partyHat" type="button">Czapka imprezowa</button>
-          <button data-motif="partyGlasses" type="button">Okulary impreza</button>
-          <button data-motif="sunGlasses" type="button">Okulary ciemne</button>
-          <button data-motif="heartGlasses" type="button">Okulary serca</button>
-          <button data-motif="crown" type="button">Korona królewska</button>
-          <button data-motif="wreath" type="button">Wianek świąteczny</button>
-          <button data-motif="scarf" type="button">Szalik / girlanda</button>
-          <button data-motif="bowTie" type="button">Kokarda / muszka</button>
-          <button data-motif="beard" type="button">Broda / wąsy</button>
-          <button data-motif="ears" type="button">Uszy / rogi</button>
+          <button id="btnAddPng" class="primary" type="button">Dodaj PNG na osobę</button>
+          <button id="btnCustomBg" type="button">Własne tło JPG/PNG</button>
+        </div>
+        <input id="customBgInput" class="hidden-input" type="file" accept="image/*" />
+        <input id="pngLayerInput" class="hidden-input" type="file" accept="image/png,image/*" />
+
+        <div class="section-title" style="margin-top: 4px;">Podfoldery z realnymi plikami w repozytorium</div>
+        <div class="grid-2">
+          <button class="folder-tab active-tab" data-folder="dodatki/stroje" type="button">dodatki/stroje</button>
+          <button class="folder-tab" data-folder="dodatki/czapki-i-okragle" type="button">dodatki/czapki-i-okragle</button>
+          <button class="folder-tab" data-folder="dodatki/napisy" type="button">dodatki/napisy</button>
+          <button class="folder-tab" data-folder="tla/swieta" type="button">tla/swieta</button>
+          <button class="folder-tab" data-folder="tla/podroze" type="button">tla/podroze</button>
+          <button class="folder-tab" data-folder="tla/impreza" type="button">tla/impreza</button>
+        </div>
+        <div id="folderItems" class="folder-items"></div>
+        <div class="small">
+          Zero rysowanych kształtów — każdy element ładuje prawdziwy plik z odpowiedniego podfolderu w Twoim repozytorium.
         </div>
       </div>
 
       <div class="section">
-        <div class="section-title">3. Napisy i odznaki na każdą okazję</div>
-        <div class="grid-2">
-          <button data-motif="bannerXmas" type="button">Wesołych Świąt</button>
-          <button data-motif="bannerNewYear" type="button">Szczęśliwego Nowego Roku</button>
-          <button data-motif="bannerBirthday" type="button">Wszystkiego Najlepszego</button>
-          <button data-motif="bannerParty" type="button">Impreza / Ekipa</button>
-          <button data-motif="bannerLove" type="button">Najlepszego / Serca</button>
-          <button data-motif="bannerSummer" type="button">Wakacje / Słońce</button>
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="section-title">4. Efekty pogodowe i na kadr</div>
+        <div class="section-title">3. Efekty pogodowe i na kadr</div>
         <div class="grid-2">
           <button id="fxSnow" class="active-fx" type="button">Śnieg: Prószy</button>
           <button id="fxConfetti" type="button">Konfetti</button>
@@ -359,35 +351,9 @@
       </div>
 
       <div class="section">
-        <div class="section-title">5. Tła, podfoldery i własny tekst</div>
-        <div class="grid-2">
-          <button id="btnBgHoliday" class="primary" type="button">Tło: Święta</button>
-          <button id="btnBgWinter" type="button">Tło: Zima / Góry</button>
-          <button id="btnBgSea" type="button">Tło: Morze</button>
-          <button id="btnBgEiffel" type="button">Tło: Wieża Eiffla</button>
-          <button id="btnBgParty" type="button">Tło: Impreza / Klub</button>
-          <button id="btnBgBirthday" type="button">Tło: Urodziny / Złoto</button>
-        </div>
-        <div class="grid-2">
-          <button id="btnCustomBg" type="button">Własne tło</button>
-          <button id="btnAddPng" type="button">Dodaj warstwę PNG</button>
-        </div>
-        <input id="customBgInput" class="hidden-input" type="file" accept="image/*" />
-        <input id="pngLayerInput" class="hidden-input" type="file" accept="image/png,image/*" />
-
-        <div class="section-title" style="margin-top: 4px;">Podfoldery (repozytorium)</div>
-        <div class="grid-2">
-          <button class="folder-tab active-tab" data-folder="tla/swieta" type="button">tla/swieta</button>
-          <button class="folder-tab" data-folder="tla/podroze" type="button">tla/podroze</button>
-          <button class="folder-tab" data-folder="tla/impreza" type="button">tla/impreza</button>
-          <button class="folder-tab" data-folder="dodatki/stroje" type="button">dodatki/stroje</button>
-          <button class="folder-tab" data-folder="dodatki/czapki-i-okragle" type="button">dodatki/czapki-i-okragle</button>
-          <button class="folder-tab" data-folder="dodatki/napisy" type="button">dodatki/napisy</button>
-        </div>
-        <div id="folderItems" class="folder-items"></div>
-
-        <div class="row" style="margin-top: 4px;">
-          <input id="textInput" type="text" placeholder="Wpisz własny napis..." />
+        <div class="section-title">4. Własny napis</div>
+        <div class="row">
+          <input id="textInput" type="text" placeholder="Wpisz napis (np. Wesołych Świąt)" />
           <button id="btnAddText" type="button">Dodaj tekst</button>
         </div>
         <div class="row">
@@ -397,7 +363,7 @@
       </div>
 
       <div class="section">
-        <div class="section-title">6. Aktywna warstwa</div>
+        <div class="section-title">5. Aktywna warstwa</div>
         <div id="layerList" class="layer-list"></div>
 
         <div class="slider-block">
@@ -429,7 +395,7 @@
           <div style="margin-top: 8px; display: flex; flex-direction: column; gap: 6px;">
             <input id="geminiKeyInput" type="password" placeholder="Twój klucz API Gemini (zapisze się lokalnie)" />
             <div class="small">
-              Zapisuje się wyłącznie w przeglądarce na tym urządzeniu. Na razie możesz w pełni pracować bez AI.
+              Zapisuje się wyłącznie w przeglądarce na tym urządzeniu. Na razie pracujesz całkowicie lokalnie.
             </div>
           </div>
         </details>
@@ -442,12 +408,11 @@
     const ctx = canvas.getContext("2d");
 
     const state = {
-      bgType: "none",
       bgImage: null,
       layers: [],
       selectedId: null,
       showOriginal: false,
-      currentFolder: "tla/swieta",
+      currentFolder: "dodatki/stroje",
       dragging: false,
       dragOffsetX: 0,
       dragOffsetY: 0,
@@ -461,29 +426,29 @@
     };
 
     const folderCatalog = {
-      "tla/swieta": [
-        { label: "Święta — choinka i światła", file: "tla/swieta/choinka.jpg", mode: "bg" },
-        { label: "Święta — zimowy wieczór", file: "tla/swieta/zima.jpg", mode: "bg" }
-      ],
-      "tla/podroze": [
-        { label: "Podróże — morze", file: "tla/podroze/morze.jpg", mode: "bg" },
-        { label: "Podróże — miasto", file: "tla/podroze/miasto.jpg", mode: "bg" }
-      ],
-      "tla/impreza": [
-        { label: "Impreza — światła klubu", file: "tla/impreza/klub.jpg", mode: "bg" },
-        { label: "Impreza — urodziny", file: "tla/impreza/urodziny.jpg", mode: "bg" }
-      ],
       "dodatki/stroje": [
-        { label: "Strój bałwana PNG", file: "dodatki/stroje/balwan.png", mode: "layer" },
-        { label: "Strój świąteczny PNG", file: "dodatki/stroje/swieta.png", mode: "layer" }
+        { label: "Strój / kostium bałwana (PNG)", file: "dodatki/stroje/balwan.png", mode: "layer" },
+        { label: "Strój świąteczny (PNG)", file: "dodatki/stroje/swieta.png", mode: "layer" }
       ],
       "dodatki/czapki-i-okragle": [
-        { label: "Czapka Mikołaja PNG", file: "dodatki/czapki-i-okragle/czapka.png", mode: "layer" },
-        { label: "Okulary imprezowe PNG", file: "dodatki/czapki-i-okragle/okulary.png", mode: "layer" }
+        { label: "Czapka Mikołaja (PNG)", file: "dodatki/czapki-i-okragle/czapka.png", mode: "layer" },
+        { label: "Okulary / dodatki (PNG)", file: "dodatki/czapki-i-okragle/okulary.png", mode: "layer" }
       ],
       "dodatki/napisy": [
-        { label: "Napis — Wesołych Świąt PNG", file: "dodatki/napisy/wesolych-swiat.png", mode: "layer" },
-        { label: "Napis — Wszystkiego najlepszego PNG", file: "dodatki/napisy/urodziny.png", mode: "layer" }
+        { label: "Napis okolicznościowy (PNG)", file: "dodatki/napisy/wesolych-swiat.png", mode: "layer" },
+        { label: "Napis urodzinowy (PNG)", file: "dodatki/napisy/urodziny.png", mode: "layer" }
+      ],
+      "tla/swieta": [
+        { label: "Tło świąteczne — choinka (JPG)", file: "tla/swieta/choinka.jpg", mode: "bg" },
+        { label: "Tło świąteczne — zima (JPG)", file: "tla/swieta/zima.jpg", mode: "bg" }
+      ],
+      "tla/podroze": [
+        { label: "Tło podróże — morze (JPG)", file: "tla/podroze/morze.jpg", mode: "bg" },
+        { label: "Tło podróże — miasto (JPG)", file: "tla/podroze/miasto.jpg", mode: "bg" }
+      ],
+      "tla/impreza": [
+        { label: "Tło impreza — klub (JPG)", file: "tla/impreza/klub.jpg", mode: "bg" },
+        { label: "Tło impreza — urodziny (JPG)", file: "tla/impreza/urodziny.jpg", mode: "bg" }
       ]
     };
 
@@ -530,7 +495,7 @@
       if (state.layers.length === 0) {
         const empty = document.createElement("div");
         empty.className = "small";
-        empty.textContent = "Brak warstw. Dodaj zdjęcie, strój/dodatek na osobę, napis lub PNG.";
+        empty.textContent = "Brak warstw. Dodaj zdjęcie, plik PNG z dysku/podfolderu lub napis.";
         layerListEl.appendChild(empty);
         return;
       }
@@ -562,7 +527,6 @@
           img.crossOrigin = "anonymous";
           img.onload = () => {
             if (item.mode === "bg") {
-              state.bgType = "image";
               state.bgImage = img;
               draw();
             } else {
@@ -570,7 +534,7 @@
             }
           };
           img.onerror = () => {
-            alert(`Nie znaleziono pliku "${item.file}" w repozytorium. Wrzuć ten plik do folderu albo użyj wbudowanych motywów / "Własne tło" / "Dodaj warstwę PNG".`);
+            alert(`Plik "${item.file}" nie jest jeszcze wrzucony do tego podfolderu w repozytorium. Wrzuć tam prawdziwy plik PNG/JPG albo użyj przycisku "Dodaj PNG na osobę" / "Własne tło".`);
           };
           img.src = item.file;
         });
@@ -593,7 +557,7 @@
       const layer = {
         id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
         type: "image",
-        name: `Zdjęcie: ${label}`,
+        name: `Warstwa: ${label}`,
         img,
         w: img.width * fitScale,
         h: img.height * fitScale,
@@ -607,53 +571,6 @@
       syncControlsToSelected();
       draw();
     }
-
-    const motifMeta = {
-      snowmanSuit: { name: "Strój bałwana", w: 300, h: 320 },
-      santaSuit: { name: "Strój Mikołaja", w: 310, h: 320 },
-      elfSuit: { name: "Strój elfa", w: 310, h: 320 },
-      santaHat: { name: "Czapka Mikołaja", w: 240, h: 200 },
-      partyHat: { name: "Czapka imprezowa", w: 210, h: 220 },
-      partyGlasses: { name: "Okulary imprezowe", w: 250, h: 120 },
-      sunGlasses: { name: "Okulary ciemne", w: 250, h: 120 },
-      heartGlasses: { name: "Okulary serca", w: 250, h: 130 },
-      crown: { name: "Korona królewska", w: 240, h: 150 },
-      wreath: { name: "Wianek świąteczny", w: 240, h: 150 },
-      scarf: { name: "Szalik / girlanda", w: 270, h: 130 },
-      bowTie: { name: "Kokarda / muszka", w: 180, h: 120 },
-      beard: { name: "Broda / wąsy", w: 220, h: 180 },
-      ears: { name: "Uszy / rogi", w: 230, h: 160 },
-      bannerXmas: { name: "Baner: Wesołych Świąt", w: 360, h: 100 },
-      bannerNewYear: { name: "Baner: Szczęśliwego Nowego Roku", w: 420, h: 100 },
-      bannerBirthday: { name: "Baner: Wszystkiego Najlepszego", w: 410, h: 100 },
-      bannerParty: { name: "Baner: Impreza / Ekipa", w: 340, h: 100 },
-      bannerLove: { name: "Baner: Najlepszego / Serca", w: 350, h: 100 },
-      bannerSummer: { name: "Baner: Wakacje / Słońce", w: 350, h: 100 }
-    };
-
-    function addMotifLayer(motifKey) {
-      const meta = motifMeta[motifKey] || { name: "Motyw", w: 260, h: 200 };
-      const layer = {
-        id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
-        type: "motif",
-        motif: motifKey,
-        name: meta.name,
-        w: meta.w,
-        h: meta.h,
-        x: canvas.width / 2,
-        y: canvas.height / 2,
-        scale: 100,
-        angle: 0
-      };
-      state.layers.push(layer);
-      state.selectedId = layer.id;
-      syncControlsToSelected();
-      draw();
-    }
-
-    document.querySelectorAll("[data-motif]").forEach((btn) => {
-      btn.addEventListener("click", () => addMotifLayer(btn.dataset.motif));
-    });
 
     function addTextLayer(text, color) {
       const cleanText = text.trim() || "Wesołych Świąt";
@@ -675,364 +592,10 @@
       draw();
     }
 
-    function drawBanner(bgColor, borderColor, text, textFill) {
-      ctx.fillStyle = bgColor;
-      ctx.strokeStyle = borderColor;
-      ctx.lineWidth = 5;
-      ctx.beginPath();
-      ctx.roundRect(-175, -34, 350, 68, 18);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = textFill || "#ffffff";
-      ctx.font = "bold 24px system-ui, sans-serif";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText(text, 0, 2);
-    }
-
-    function drawMotif(motifKey) {
-      if (motifKey === "snowmanSuit") {
-        ctx.fillStyle = "rgba(248, 250, 252, 0.92)";
-        ctx.strokeStyle = "#94a3b8";
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.arc(0, -55, 52, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.arc(0, 52, 84, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = "#1e293b";
-        [18, 50, 82].forEach((by) => {
-          ctx.beginPath();
-          ctx.arc(0, by, 6, 0, Math.PI * 2);
-          ctx.fill();
-        });
-
-        ctx.fillStyle = "#dc2626";
-        ctx.fillRect(-48, -14, 96, 18);
-        ctx.fillRect(18, -2, 20, 52);
-        return;
-      }
-
-      if (motifKey === "santaSuit") {
-        ctx.fillStyle = "#dc2626";
-        ctx.strokeStyle = "#7f1d1d";
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.roundRect(-95, -90, 190, 210, 28);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(-95, -88, 42, 206);
-        ctx.fillRect(53, -88, 42, 206);
-
-        ctx.fillStyle = "#0f172a";
-        ctx.fillRect(-95, 24, 190, 24);
-        ctx.strokeStyle = "#facc15";
-        ctx.lineWidth = 5;
-        ctx.strokeRect(-22, 18, 44, 36);
-        return;
-      }
-
-      if (motifKey === "elfSuit") {
-        ctx.fillStyle = "#16a34a";
-        ctx.strokeStyle = "#14532d";
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.roundRect(-92, -88, 184, 205, 24);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = "#ef4444";
-        ctx.fillRect(-92, -88, 36, 205);
-        ctx.fillRect(56, -88, 36, 205);
-
-        ctx.fillStyle = "#facc15";
-        [-40, 5, 50].forEach((gy) => {
-          ctx.beginPath();
-          ctx.arc(0, gy, 8, 0, Math.PI * 2);
-          ctx.fill();
-        });
-        return;
-      }
-
-      if (motifKey === "santaHat") {
-        ctx.fillStyle = "#dc2626";
-        ctx.beginPath();
-        ctx.moveTo(-78, 20);
-        ctx.quadraticCurveTo(-20, -90, 88, -36);
-        ctx.quadraticCurveTo(25, -10, 56, 20);
-        ctx.closePath();
-        ctx.fill();
-
-        ctx.fillStyle = "#ffffff";
-        ctx.beginPath();
-        ctx.roundRect(-88, 12, 176, 26, 13);
-        ctx.fill();
-
-        ctx.beginPath();
-        ctx.arc(88, -35, 17, 0, Math.PI * 2);
-        ctx.fill();
-        return;
-      }
-
-      if (motifKey === "partyHat") {
-        ctx.fillStyle = "#f43f5e";
-        ctx.strokeStyle = "#fde047";
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.moveTo(-65, 55);
-        ctx.lineTo(0, -75);
-        ctx.lineTo(65, 55);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = "#facc15";
-        ctx.beginPath();
-        ctx.arc(0, -78, 14, 0, Math.PI * 2);
-        ctx.fill();
-        return;
-      }
-
-      if (motifKey === "partyGlasses") {
-        const colors = ["#ef4444", "#eab308", "#22c55e", "#3b82f6"];
-        ctx.lineWidth = 8;
-        ctx.strokeStyle = "#facc15";
-        ctx.beginPath();
-        ctx.moveTo(-105, -6);
-        ctx.lineTo(105, -6);
-        ctx.stroke();
-
-        [-52, 52].forEach((gx, idx) => {
-          ctx.fillStyle = colors[idx % colors.length];
-          ctx.beginPath();
-          ctx.roundRect(gx - 38, -22, 76, 44, 10);
-          ctx.fill();
-          ctx.strokeStyle = "#ffffff";
-          ctx.lineWidth = 4;
-          ctx.stroke();
-        });
-        return;
-      }
-
-      if (motifKey === "sunGlasses") {
-        ctx.strokeStyle = "#e2e8f0";
-        ctx.lineWidth = 6;
-        ctx.beginPath();
-        ctx.moveTo(-100, -8);
-        ctx.lineTo(100, -8);
-        ctx.stroke();
-
-        [-52, 52].forEach((gx) => {
-          ctx.fillStyle = "rgba(15, 23, 42, 0.92)";
-          ctx.beginPath();
-          ctx.roundRect(gx - 40, -20, 80, 42, 10);
-          ctx.fill();
-          ctx.strokeStyle = "#cbd5e1";
-          ctx.lineWidth = 4;
-          ctx.stroke();
-        });
-        return;
-      }
-
-      if (motifKey === "heartGlasses") {
-        ctx.strokeStyle = "#f43f5e";
-        ctx.lineWidth = 6;
-        ctx.beginPath();
-        ctx.moveTo(-90, -8);
-        ctx.lineTo(90, -8);
-        ctx.stroke();
-
-        [-50, 50].forEach((hx) => {
-          ctx.fillStyle = "rgba(244, 63, 94, 0.88)";
-          ctx.beginPath();
-          ctx.moveTo(hx, 24);
-          ctx.bezierCurveTo(hx - 48, -6, hx - 42, -38, hx, -16);
-          ctx.bezierCurveTo(hx + 42, -38, hx + 48, -6, hx, 24);
-          ctx.fill();
-        });
-        return;
-      }
-
-      if (motifKey === "crown") {
-        ctx.fillStyle = "#facc15";
-        ctx.strokeStyle = "#b45309";
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.moveTo(-84, 28);
-        ctx.lineTo(-96, -34);
-        ctx.lineTo(-44, 2);
-        ctx.lineTo(0, -52);
-        ctx.lineTo(44, 2);
-        ctx.lineTo(96, -34);
-        ctx.lineTo(84, 28);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = "#ef4444";
-        [-52, 0, 52].forEach((jx) => {
-          ctx.beginPath();
-          ctx.arc(jx, 10, 7, 0, Math.PI * 2);
-          ctx.fill();
-        });
-        return;
-      }
-
-      if (motifKey === "wreath") {
-        ctx.strokeStyle = "#16a34a";
-        ctx.lineWidth = 18;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, 92, 42, 0, 0, Math.PI * 2);
-        ctx.stroke();
-
-        const berryColors = ["#ef4444", "#facc15", "#ef4444", "#facc15"];
-        for (let i = 0; i < 8; i++) {
-          const ang = (i / 8) * Math.PI * 2;
-          ctx.fillStyle = berryColors[i % berryColors.length];
-          ctx.beginPath();
-          ctx.arc(Math.cos(ang) * 92, Math.sin(ang) * 42, 7, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        return;
-      }
-
-      if (motifKey === "scarf") {
-        ctx.fillStyle = "#16a34a";
-        ctx.strokeStyle = "#14532d";
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.roundRect(-110, -18, 220, 36, 16);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = "#dc2626";
-        [-72, -26, 20, 66].forEach((sx) => {
-          ctx.fillRect(sx, -16, 14, 32);
-        });
-        return;
-      }
-
-      if (motifKey === "bowTie") {
-        ctx.fillStyle = "#e11d48";
-        ctx.strokeStyle = "#881337";
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.lineTo(-65, -34);
-        ctx.lineTo(-65, 34);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.lineTo(65, -34);
-        ctx.lineTo(65, 34);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = "#facc15";
-        ctx.beginPath();
-        ctx.arc(0, 0, 12, 0, Math.PI * 2);
-        ctx.fill();
-        return;
-      }
-
-      if (motifKey === "beard") {
-        ctx.fillStyle = "rgba(248, 250, 252, 0.92)";
-        ctx.strokeStyle = "#cbd5e1";
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.moveTo(-68, -18);
-        ctx.quadraticCurveTo(0, -32, 68, -18);
-        ctx.quadraticCurveTo(75, 58, 0, 74);
-        ctx.quadraticCurveTo(-75, 58, -68, -18);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-        return;
-      }
-
-      if (motifKey === "ears") {
-        ctx.fillStyle = "#f8fafc";
-        ctx.strokeStyle = "#475569";
-        ctx.lineWidth = 4;
-        [-58, 58].forEach((ex) => {
-          ctx.beginPath();
-          ctx.ellipse(ex, -25, 22, 56, ex < 0 ? -0.25 : 0.25, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-        });
-        return;
-      }
-
-      if (motifKey === "bannerXmas") return drawBanner("rgba(185, 28, 28, 0.92)", "#fde047", "WESOŁYCH ŚWIĄT!", "#ffffff");
-      if (motifKey === "bannerNewYear") return drawBanner("rgba(30, 58, 138, 0.92)", "#facc15", "SZCZĘŚLIWEGO NOWEGO ROKU!", "#fef08a");
-      if (motifKey === "bannerBirthday") return drawBanner("rgba(190, 24, 93, 0.92)", "#fde047", "WSZYSTKIEGO NAJLEPSZEGO!", "#ffffff");
-      if (motifKey === "bannerParty") return drawBanner("rgba(109, 40, 217, 0.92)", "#38bdf8", "IMPREZA / EKIPA", "#ffffff");
-      if (motifKey === "bannerLove") return drawBanner("rgba(225, 29, 72, 0.92)", "#fbcfe8", "NAJLEPSZEGO ♥", "#ffffff");
-      if (motifKey === "bannerSummer") return drawBanner("rgba(2, 132, 199, 0.92)", "#fde047", "WAKACJE / SŁOŃCE", "#ffffff");
-    }
-
     function drawBackground() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      if (state.bgType === "none") {
-        ctx.fillStyle = "#121824";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-      } else if (state.bgType === "sea") {
-        const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-        grad.addColorStop(0, "#0284c7");
-        grad.addColorStop(0.56, "#38bdf8");
-        grad.addColorStop(0.57, "#f5deb3");
-        grad.addColorStop(1, "#e2be7a");
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-      } else if (state.bgType === "eiffel") {
-        const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-        grad.addColorStop(0, "#1d4ed8");
-        grad.addColorStop(0.65, "#f97316");
-        grad.addColorStop(1, "#facc15");
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-      } else if (state.bgType === "holiday") {
-        const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-        grad.addColorStop(0, "#7f1d1d");
-        grad.addColorStop(0.5, "#14532d");
-        grad.addColorStop(1, "#0f172a");
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-      } else if (state.bgType === "winter") {
-        const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-        grad.addColorStop(0, "#0f172a");
-        grad.addColorStop(0.55, "#1e3a8a");
-        grad.addColorStop(1, "#e2e8f0");
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-      } else if (state.bgType === "party") {
-        const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-        grad.addColorStop(0, "#3b0764");
-        grad.addColorStop(0.5, "#be185d");
-        grad.addColorStop(1, "#1d4ed8");
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-      } else if (state.bgType === "birthday") {
-        const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-        grad.addColorStop(0, "#1e1b4b");
-        grad.addColorStop(0.5, "#78350f");
-        grad.addColorStop(1, "#eab308");
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-      } else if (state.bgType === "image" && state.bgImage) {
+      if (state.bgImage) {
         const img = state.bgImage;
         const scale = Math.max(canvas.width / img.width, canvas.height / img.height);
         const w = img.width * scale;
@@ -1040,6 +603,9 @@
         const x = (canvas.width - w) / 2;
         const y = (canvas.height - h) / 2;
         ctx.drawImage(img, x, y, w, h);
+      } else {
+        ctx.fillStyle = "#121824";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
       }
     }
 
@@ -1115,8 +681,6 @@
 
         if (layer.type === "image") {
           ctx.drawImage(layer.img, -layer.w / 2, -layer.h / 2, layer.w, layer.h);
-        } else if (layer.type === "motif") {
-          drawMotif(layer.motif);
         } else if (layer.type === "text") {
           ctx.font = `bold ${layer.fontSize}px system-ui, sans-serif`;
           ctx.textAlign = "center";
@@ -1131,7 +695,7 @@
         if (!state.showOriginal && layer.id === state.selectedId) {
           ctx.strokeStyle = "#60a5fa";
           ctx.lineWidth = 3 / s;
-          if (layer.type === "image" || layer.type === "motif") {
+          if (layer.type === "image") {
             ctx.strokeRect(-layer.w / 2, -layer.h / 2, layer.w, layer.h);
           } else {
             ctx.font = `bold ${layer.fontSize}px system-ui, sans-serif`;
@@ -1168,7 +732,7 @@
       const localX = (dx * cos - dy * sin) / s;
       const localY = (dx * sin + dy * cos) / s;
 
-      if (layer.type === "image" || layer.type === "motif") {
+      if (layer.type === "image") {
         return (
           Math.abs(localX) <= layer.w / 2 &&
           Math.abs(localY) <= layer.h / 2
@@ -1335,23 +899,6 @@
       draw();
     });
 
-    const bgButtons = {
-      btnBgSea: "sea",
-      btnBgEiffel: "eiffel",
-      btnBgHoliday: "holiday",
-      btnBgWinter: "winter",
-      btnBgParty: "party",
-      btnBgBirthday: "birthday"
-    };
-
-    Object.entries(bgButtons).forEach(([btnId, type]) => {
-      document.getElementById(btnId).addEventListener("click", () => {
-        state.bgType = type;
-        state.bgImage = null;
-        draw();
-      });
-    });
-
     const fileInput = document.getElementById("fileInput");
     const cameraInput = document.getElementById("cameraInput");
     const customBgInput = document.getElementById("customBgInput");
@@ -1385,7 +932,6 @@
 
     customBgInput.addEventListener("change", (e) => {
       handleImageFile(e.target.files[0], (img) => {
-        state.bgType = "image";
         state.bgImage = img;
         draw();
       });
