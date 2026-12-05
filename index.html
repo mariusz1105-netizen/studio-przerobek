@@ -329,14 +329,14 @@
         </div>
         <div id="folderItems" class="folder-items"></div>
         <div class="small">
-          Zero rysowanych kształtów — każdy element ładuje prawdziwy plik z odpowiedniego podfolderu w Twoim repozytorium.
+          Ładuje wyłącznie prawdziwe pliki PNG/JPG z Twoich podfolderów lub dysku — bez rysowanych kształtów.
         </div>
       </div>
 
       <div class="section">
-        <div class="section-title">3. Efekty pogodowe i na kadr</div>
+        <div class="section-title">3. Efekty (włączasz sam, gdy chcesz)</div>
         <div class="grid-2">
-          <button id="fxSnow" class="active-fx" type="button">Śnieg: Prószy</button>
+          <button id="fxSnow" type="button">Śnieg: Prószy</button>
           <button id="fxConfetti" type="button">Konfetti</button>
           <button id="fxSparkles" type="button">Złote iskry</button>
           <button id="fxRain" type="button">Krople / deszcz</button>
@@ -344,9 +344,9 @@
         <div class="slider-block">
           <div class="slider-head">
             <span>Intensywność efektu</span>
-            <span id="fxDensityVal">70%</span>
+            <span id="fxDensityVal">50%</span>
           </div>
-          <input id="fxDensitySlider" type="range" min="10" max="100" value="70" />
+          <input id="fxDensitySlider" type="range" min="10" max="100" value="50" />
         </div>
       </div>
 
@@ -417,11 +417,11 @@
       dragOffsetX: 0,
       dragOffsetY: 0,
       fx: {
-        snow: true,
+        snow: false,
         confetti: false,
         sparkles: false,
         rain: false,
-        density: 70
+        density: 50
       }
     };
 
